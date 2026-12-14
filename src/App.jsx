@@ -14,6 +14,7 @@ function orderCards(cards){ return [...cards].sort((a,b)=>(Number(b.pinned)-Numb
 
 export default function App(){
   const [token,setToken] = useState(getToken());
+  console.log("Token =", token);
   const [board,setBoard] = useState(()=> {
     try { return JSON.parse(localStorage.getItem("notes-demo-board")) || starter; } catch { return starter; }
   });
