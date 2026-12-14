@@ -4,7 +4,7 @@ const enc = new TextEncoder();
 async function hash(value){ const bytes=await crypto.subtle.digest("SHA-256",enc.encode(value)); return [...new Uint8Array(bytes)].map(x=>x.toString(16).padStart(2,"0")).join(""); }
 function newToken(){ const b=crypto.getRandomValues(new Uint8Array(32)); return [...b].map(x=>x.toString(16).padStart(2,"0")).join(""); }
 function initialBoard(){return {title:"Bảng ghi chú của tôi",columns:[{id:crypto.randomUUID(),title:"Ý tưởng",cards:[]},{id:crypto.randomUUID(),title:"Đang thực hiện",cards:[]},{id:crypto.randomUUID(),title:"Lưu trữ",cards:[]}]};}
-async function authorized(request,env){const token=(request.headers.get("Authorization")||"").replace(/^Bearer\\s+/i,"") || new URL(request.url).searchParams.get("token");if(!token)return null;return await env.DB.prepare("SELECT id, board_json, revision FROM boards WHERE token_hash=?").bind(await hash(token)).first();}
+async function authorized(request,env){const token=(request.headers.get("Authorization")||"").replace(/^Bearer\s+/i,"") || new URL(request.url).searchParams.get("token");if(!token)return null;return await env.DB.prepare("SELECT id, board_json, revision FROM boards WHERE token_hash=?").bind(await hash(token)).first();}
 export default {
  async fetch(request,env){
   if(request.method==="OPTIONS")return new Response(null,{headers:{"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"Content-Type, Authorization","Access-Control-Allow-Methods":"GET, POST, PUT, OPTIONS"}});
