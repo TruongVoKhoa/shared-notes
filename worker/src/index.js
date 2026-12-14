@@ -19,11 +19,12 @@ export default {
    if(path==="/api/board"&&request.method==="GET")return json({board:JSON.parse(row.board_json),revision:row.revision});
    if(path==="/api/board"&&request.method==="PUT"){
     const body=await request.json(); if(!body.board||!Array.isArray(body.board.columns))return json({error:"Dữ liệu bảng không hợp lệ."},400);
-    const current=await env.DB.prepare("SELECT revision FROM boards WHERE id=?").bind(row.id).first();
-    if(Number(body.revision)!==current.revision)return json({error:"Bảng vừa được người khác cập nhật. Hãy tải lại trang trước khi sửa tiếp."},409);
-    const revision=current.revision+1;
-    await env.DB.prepare("UPDATE boards SET board_json=?,revision=?,updated_at=? WHERE id=? AND revision=?").bind(JSON.stringify(body.board),revision,now(),row.id,current.revision).run();
-    return json({revision});
+    const revision=Number(body.revision);
+    if(!Number.isInteger(revision)||revision!==row.revision)return json({error:"Bảng vừa được người khác cập nhật. Hãy tải lại trang trước khi sửa tiếp."},409);
+    const nextRevision=revision+1;
+    const result=await env.DB.prepare("UPDATE boards SET board_json=?,revision=?,updated_at=? WHERE id=? AND revision=?").bind(JSON.stringify(body.board),nextRevision,now(),row.id,revision).run();
+    if(result.meta?.changes!==1)return json({error:"Bảng vừa được người khác cập nhật. Hãy tải lại trang trước khi sửa tiếp."},409);
+    return json({revision:nextRevision});
    }
    if(path==="/api/images"&&request.method==="POST"){
     const form=await request.formData(), file=form.get("file");
