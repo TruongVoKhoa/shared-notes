@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Plus, Search, Moon, Sun, Pin, PinOff, Trash2, ImagePlus, GripVertical, Share2, Download, Upload, Copy, X, LayoutGrid } from "lucide-react";
 
 const API = import.meta.env.VITE_API_BASE || "";
+console.log("API =", API);
 const starter = { title: "Bảng ghi chú của tôi", columns: [
   { id: crypto.randomUUID(), title: "Ý tưởng", cards: [{id:crypto.randomUUID(), title:"Chào mừng", body:"Thêm ghi chú, hình ảnh và chia sẻ bảng này bằng đường dẫn.", images:[], pinned:true, updatedAt:Date.now()}]},
   { id: crypto.randomUUID(), title: "Đang thực hiện", cards: [] },
