@@ -1,0 +1,15 @@
+name = "shared-notes-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "shared-notes"
+database_id = "760e5594-5220-4cc6-9765-deb86542da47"
+
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "shared-notes-images"
+
+[vars]
+FRONTEND_ORIGIN = "http://localhost:5173"
